@@ -1,0 +1,11 @@
+services:
+  taller-ia-web:
+    image: nginx:alpine
+    container_name: taller-ia-web
+    restart: unless-stopped
+    # Red del equipo: así nginx llega a Ollama en 127.0.0.1:11434
+    # (Ollama queda solo local, como pide el enunciado). Puerto: 8080.
+    network_mode: host
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+      - ./nginx/taller-ia.conf:/etc/nginx/conf.d/default.conf:ro

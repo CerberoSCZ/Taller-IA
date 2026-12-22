@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CERBERO · Atención y Cotización Electrónica</title>
+    <script>
+      // Aplica el tema guardado (o el del sistema) antes de mostrar la página
+      var tema = null
+      try { tema = localStorage.getItem('cerbero_tema') } catch (e) {}
+      if (!tema) tema = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+      document.documentElement.dataset.theme = tema
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

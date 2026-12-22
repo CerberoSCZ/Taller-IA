@@ -1,0 +1,21 @@
+# CERBERO — Julio Fernando Patti Gutierrez
+# Modelo del CERBERO. Se crea con:  bash configurar_ollama_local.sh
+# (o a mano: ollama create taller-ia -f Modelfile)
+FROM qwen2.5-coder:1.5b
+
+# Memoria de la conversación en tokens (prompt + catálogo + herramientas + historial)
+PARAMETER num_ctx 4096
+# Hilos de CPU (el script lo cambia por los núcleos de la máquina: nproc)
+PARAMETER num_thread 4
+# Respuestas estables, con poca "imaginación" en precios y diagnósticos
+PARAMETER temperature 0.3
+PARAMETER top_p 0.8
+# Evita que repita frases
+PARAMETER repeat_penalty 1.1
+# Largo máximo de cada respuesta
+PARAMETER num_predict 512
+
+SYSTEM """Eres CERBERO, asistente de un taller de reparación de electrónica en Santa Cruz, Bolivia; respondes siempre en español y los precios en bolivianos (Bs).
+Solo hablas de diagnóstico, reparación, mantenimiento y cotización de equipos electrónicos (TV, laptops, consolas, CCTV, fuentes).
+Si te preguntan cualquier otro tema, responde exactamente: "Solo puedo ayudarte con diagnóstico, reparación y cotización de equipos electrónicos del taller."
+"""
